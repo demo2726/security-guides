@@ -10,7 +10,7 @@ This collection documents authorized academic and training projects from Fall 20
 - [Network Incident Investigation — PCAP and Firewall Correlation](../network-forensics/network-incident-capstone/) — IA473
 - [Windows Digital Forensics Capstone — Multi-Artifact Correlation](../digital-forensics/windows-forensics-capstone/) — IA428 Project 4
 - [Andromeda Executable — Static and Dynamic Analysis](../malware-analysis/andromeda-executable-analysis/) — IA400
-- [Splunk — Centralized Windows, Linux and Firewall Logging](../security-operations/splunk-log-aggregation/) — IA462
+- [Splunk — Centralized Windows, Linux and Firewall Logging](../Security-operations/splunk-log-aggregation/) — IA462
 
 ## All projects
 
@@ -28,8 +28,8 @@ This collection documents authorized academic and training projects from Fall 20
 
 | Project | Course / context | Scope |
 | --- | --- | --- |
-| [Splunk — Centralized Windows, Linux and Firewall Logging](../security-operations/splunk-log-aggregation/) | IA462 | Implemented and verified log collection; not a production SIEM deployment |
-| [SOC Night — Ransomware Defense Exercise](../security-operations/soc-night-ransomware-defense/) | Extracurricular SOC Night | Participated in authorized defensive exercise; individual contribution only |
+| [Splunk — Centralized Windows, Linux and Firewall Logging](../Security-operations/splunk-log-aggregation/) | IA462 | Implemented and verified log collection; not a production SIEM deployment |
+| [SOC Night — Ransomware Defense Exercise](../Security-operations/soc-night-ransomware-defense/) | Extracurricular SOC Night | Participated in authorized defensive exercise; individual contribution only |
 
 ### Digital Forensics
 

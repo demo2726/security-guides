@@ -47,7 +47,7 @@ The final logging check included recent records from the firewall, Linux utility
 - [Windows and Linux provisioning](../windows-linux-virtualization/)
 - [Active Directory and Group Policy](../active-directory-group-policy/)
 - [Two-tier PKI and certificate trust](../enterprise-pki/)
-- [Splunk centralized log aggregation](../../security-operations/splunk-log-aggregation/)
+- [Splunk centralized log aggregation](../../Security-operations/splunk-log-aggregation/)
 
 ## Evidence to accompany this write-up
 
