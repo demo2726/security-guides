@@ -1,0 +1,19 @@
+graph Plan {
+ graph [bgcolor="#F6F8FC", pad=.35, ranksep=.48, nodesep=.3, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="MogakaLab | Proposed six-zone design\nDESIGN ONLY · Not deployed as six independent segments", dpi=160]
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin=".2,.14", color="#AFC0D0", fontcolor="#172D43"]
+ edge [color="#7293AC", style=dashed, penwidth=1.5, fontname="DejaVu Sans", fontsize=10]
+ fw [label="pfSense\nProposed zone policy / routing", fillcolor="#123C59", fontcolor="white"]
+ zones [shape=plain, label=<
+ <TABLE BORDER="1" COLOR="#AFC0D0" CELLBORDER="1" CELLSPACING="3" CELLPADDING="12">
+ <TR>
+ <TD BGCOLOR="#E8F1F8" WIDTH="150"><B>MANAGEMENT</B><BR/>10.10.10.0/24<BR/>Administration</TD>
+ <TD BGCOLOR="#E8F1F8" WIDTH="150"><B>WINDOWS</B><BR/>10.10.20.0/24<BR/>Domain clients</TD>
+ <TD BGCOLOR="#E1F4EF" WIDTH="150"><B>LINUX</B><BR/>10.10.30.0/24<BR/>Linux utilities</TD>
+ </TR>
+ <TR>
+ <TD BGCOLOR="#E8F1F8"><B>SERVERS</B><BR/>10.10.40.0/24<BR/>AD / DNS / PKI</TD>
+ <TD BGCOLOR="#E1F4EF"><B>SOC / LOGGING</B><BR/>10.10.50.0/24<BR/>Central telemetry</TD>
+ <TD BGCOLOR="#E8F1F8"><B>DMZ</B><BR/>10.10.60.0/24<BR/>Public services</TD>
+ </TR></TABLE>>]
+ fw -- zones [label="planned segmentation"]
+}

@@ -1,0 +1,16 @@
+digraph PKI {
+  graph [bgcolor="#F6F8FC", pad=.35, ranksep=.68, nodesep=.5, fontname="DejaVu Sans", fontsize=22, labelloc=t, label="MogakaLab | Two-tier certificate authority hierarchy", dpi=160]
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin=".22,.14", color="#AFC0D0", fillcolor="white", fontcolor="#172D43"]
+  edge [fontname="DejaVu Sans", fontsize=10, fontcolor="#365C77", color="#597C95", penwidth=1.6]
+  root [label="CA01\nEnterprise root CA\nSelf-signed trust anchor", fillcolor="#123C59", fontcolor="white"]
+  pfs [label="MogakaLab pfSense\nIntermediate CA", fillcolor="#E1F4EF"]
+  win [label="UTIL01\nWindows enterprise issuing CA", fillcolor="#E8F1F8"]
+  tls [label="pfSense HTTPS\nService certificate"]
+  computer [label="Windows computer certificate\nManual enrollment documented\nin earlier report"]
+  root -> pfs [label=" signs"]
+  root -> win [label=" signs"]
+  pfs -> tls [label=" issues"]
+  win -> computer [label=" issues"]
+  {rank=same; pfs; win}
+  {rank=same; tls; computer}
+}

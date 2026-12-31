@@ -1,0 +1,17 @@
+digraph Logging {
+  graph [bgcolor="#F6F8FC", pad=.35, ranksep=.63, nodesep=.3, fontname="DejaVu Sans", fontsize=22, labelloc=t, label="MogakaLab | Centralized logging and validation", dpi=160]
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin=".20,.13", color="#AFC0D0", fillcolor="white", fontcolor="#172D43"]
+  edge [fontname="DejaVu Sans", fontsize=11, color="#597C95", penwidth=1.6]
+  dc [label="DC01\nWindows event channels\nUniversal Forwarder", fillcolor="#E8F1F8"]
+  linux [label="Ubuntu utility\nAuthentication and system logs\nUniversal Forwarder", fillcolor="#E1F4EF"]
+  pfs [label="pfSense\nFirewall / system syslog", fillcolor="#E8F1F8"]
+  receiver [label="lin-log\nSplunk Enterprise\nIndex: main", fillcolor="#123C59", fontcolor="white"]
+  inventory [label="Inventory search\nHost / source / sourcetype"]
+  marker [label="Recent search\nOne Windows + one Linux test event"]
+  {rank=same; dc; linux; pfs}
+  dc -> receiver [label=" TCP 9997"]
+  linux -> receiver [label=" TCP 9997"]
+  pfs -> receiver [label=" UDP 5514"]
+  receiver -> inventory
+  receiver -> marker
+}

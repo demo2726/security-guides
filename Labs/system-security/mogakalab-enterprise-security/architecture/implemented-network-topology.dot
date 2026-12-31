@@ -1,0 +1,25 @@
+graph Lab {
+ graph [bgcolor="#F6F8FC", pad=.3, ranksep=.5, nodesep=.46, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="MogakaLab | Implemented network topology\nTwo routed internal segments · Fall 2026", dpi=160]
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin=".22,.14", color="#AFC0D0", fillcolor="white", fontcolor="#172D43"]
+ edge [fontname="DejaVu Sans", fontsize=10, color="#597C95", fontcolor="#365C77", penwidth=1.6]
+ wan [label="Upstream network\nWAN details withheld", fillcolor="#DCE5EF"]
+ fw [label="pfSense virtual firewall\nWAN / LAN / OPT1", fillcolor="#123C59", fontcolor="white", color="#123C59"]
+ win [shape=plain, label=<
+ <TABLE BORDER="1" COLOR="#AFC0D0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9">
+ <TR><TD BGCOLOR="#C9E0F2" ALIGN="CENTER"><B>WINDOWS  ·  192.168.1.0/24</B><BR/>LAN gateway: 192.168.1.1</TD></TR>
+ <TR><TD BGCOLOR="#FFFFFF" ALIGN="LEFT"><B>DC01</B>  ·  Active Directory / DNS<BR ALIGN="LEFT"/>192.168.1.10 — single active DC</TD></TR>
+ <TR><TD BGCOLOR="#E8F1F8" ALIGN="LEFT"><B>CA01</B>  ·  Enterprise root CA</TD></TR>
+ <TR><TD BGCOLOR="#FFFFFF" ALIGN="LEFT"><B>UTIL01</B>  ·  Utility / Windows issuing CA</TD></TR>
+ <TR><TD BGCOLOR="#E8F1F8" ALIGN="LEFT"><B>Windows 11</B>  ·  Test workstation</TD></TR>
+ </TABLE>>]
+ lin [shape=plain, label=<
+ <TABLE BORDER="1" COLOR="#AFC0D0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9">
+ <TR><TD BGCOLOR="#B9E3D7" ALIGN="CENTER"><B>LINUX  ·  192.168.2.0/24</B><BR/>OPT1 gateway: 192.168.2.1</TD></TR>
+ <TR><TD BGCOLOR="#FFFFFF" ALIGN="LEFT"><B>Ubuntu utility</B>  ·  Domain integration / logs</TD></TR>
+ <TR><TD BGCOLOR="#E1F4EF" ALIGN="LEFT"><B>lin-log</B>  ·  Splunk Enterprise</TD></TR>
+ </TABLE>>]
+ wan -- fw
+ fw -- win [label=" LAN"]
+ fw -- lin [label=" OPT1"]
+ {rank=same; win; lin}
+}
