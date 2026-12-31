@@ -6,11 +6,29 @@ MogakaLab is an enterprise-style virtual cybersecurity lab built in an authorize
 
 [Project summary (PDF)](report/mogakalab-portfolio-summary.pdf) · [Evidence gallery](screenshots/README.md) · [Architecture diagrams](architecture/README.md) · [Validation and troubleshooting](documentation/validation-and-troubleshooting.md)
 
-## Project demonstration
+## Project Demonstrations
 
-[![Watch the MogakaLab demonstration on YouTube](https://img.youtube.com/vi/H1ZdWlnmduo/hqdefault.jpg)](https://www.youtube.com/watch?v=H1ZdWlnmduo)
+### Technical Walkthrough
 
-[Watch my MogakaLab walkthrough](https://www.youtube.com/watch?v=H1ZdWlnmduo)
+A practical demonstration of the implemented MogakaLab
+environment, including virtualization, firewall configuration,
+Active Directory, certificate trust and Splunk monitoring.
+
+[![Watch the MogakaLab demonstration](https://img.youtube.com/vi/H1ZdWlnmduo/hqdefault.jpg)](https://www.youtube.com/watch?v=H1ZdWlnmduo)
+
+[Watch Technical Walkthrough on YouTube](https://www.youtube.com/watch?v=H1ZdWlnmduo)
+
+### Academic Project Presentation — IA462
+
+**Duration:** 12 minutes  
+**Institution:** Eastern Michigan University  
+**Semester:** Fall 2026  
+
+My academic presentation explaining the MogakaLab enterprise
+security project, its architecture, implementation and
+security objectives.
+
+[Watch Academic Presentation on Google Drive](https://drive.google.com/file/d/1vZic0FAY-iaD5SAl0NzH5sGYU6bxA2LL/view?usp=sharing)
 
 ## Architecture — implemented environment
 
