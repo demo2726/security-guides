@@ -1,0 +1,8 @@
+metric,value,unit,qualification
+packet_count,75547,packets,Reported capture property
+duration,930.034203,seconds,Reported precise duration
+capture_size,61836887,bytes,File-size record
+observed_publisher_listed_c2,16,addresses,Historical dataset correspondence; not live threat intel
+published_c2_reference_total,16,addresses,Historical reference list
+mail_filtered_ipv4_unique,93,addresses,Includes workstation
+mail_filtered_external_unique,92,addresses,93 minus workstation; not delivered messages

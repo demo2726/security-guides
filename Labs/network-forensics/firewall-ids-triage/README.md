@@ -1,45 +1,35 @@
 # Firewall Log Triage and IDS/IPS Analysis
 
-**Context:** IA473 · Fall 2026 · Authorized academic/training environment  
-**Scope:** Completed log-triage and detection design as part of capstone preparation
+**Context:** IA473 · Fall 2026 · Authorized simulated incident case preparation
 
-Profiled firewall events, reconciled firewall and packet clocks, investigated traffic patterns and developed behavior-based IDS/IPS detection ideas for the controlled case dataset.
+I profiled firewall events, compared log timestamps with packet captures and evaluated behavior-based detection ideas. The exercise prepared me for the [full network incident capstone](../network-incident-capstone/).
 
-## Tools and skills
+## Reported log profile
 
-Wireshark, Firewall log analysis, Google Sheets, Network indicators, IDS/IPS rule design, Time correlation
-
-## Log profile
-
-| Event measure | Count |
+| Policy/action | Count |
 | --- | ---: |
-| Total event records | 813 |
 | LAN-OUT allow | 558 |
 | LAN-OUT drop | 241 |
 | WAN-IN drop | 14 |
+| Total event records | 813 |
 | Distinct internal source addresses | 7 |
 
-Compared source/destination/port frequencies, sent and received byte values and packet timing. The anchor event supported clock agreement at that point, not proof of no drift throughout the capture.
+![Firewall policy and action counts, derived from the completed report](evidence/firewall-policy-counts.png)
 
-## Detection and triage approach
+[Aggregate CSV](evidence/policy-action-counts.csv) · [Detection triage matrix](documentation/detection-triage.md) · [Offline count utility](analysis/README.md)
 
-Explored behavior-based detection ideas for unusual inbound legacy services, repeated outbound connections, rapid SYN activity, unusual HTTP client strings, large outbound HTTP transfers and legacy SMB negotiation. Distinguished an indicator of compromise (IOC) from an indicator of attack/behavior (IOA) and documented interpretation limits.
+In the outbound policy, 558 of 799 events (69.84%) were allowed. These are event counts, not unique connections or confirmed successful application sessions.
 
-The [network incident capstone](../network-incident-capstone/) applies this work to a full case analysis.
+## Correlation
 
-## Evidence to accompany this write-up
+The completed Week 14 report recorded an anchor comparison between firewall line 2 and packet frame 1 with a zero-second difference at the compared time. That supports alignment at the anchor, not proof of zero clock drift or identical log/packet semantics everywhere.
 
-- Sanitized firewall summary/pivot table.
-- Firewall-versus-PCAP anchor comparison.
-- Illustrative detection logic and matching packet view, with course material removed.
+I compared source and destination patterns, port and protocol distributions, byte totals and relevant packet timelines. Rule-design work explored indicators of attack and compromise and potential benign explanations.
 
-Evidence listed here is a suggested publication exhibit, not an assertion that the image is currently attached. Original course evidence and unredacted reports are withheld.
+## Detection ideas
+
+Reviewed classes of behavior such as unexpected inbound legacy services, unusual outbound NTP, rapid TCP SYN activity, atypical HTTP user agents, unusually large outbound requests and legacy SMB negotiation. The accompanying matrix is a general defensive triage guide, not the instructor's detection rules or a production-ready ruleset.
 
 ## Limitations
 
-Detection ideas are not production-tested rules. Firewall allow is not proof of successful application authentication; IP/port indicators may have legitimate explanations.
-
-## What I learned
-
-Correlate logs with the underlying packet evidence; favor behavioral detections with clear tuning and false-positive limits.
-
+Source: completed IA473 Week 14 firewall/IDS worksheet (log profile, clock-anchor comparison, interpretation and detection exercise). Figures and data are derived from its recorded totals; original logs were not independently re-analyzed during this packaging. Source logs and instructor assessment content remain private. No detection-efficacy, prevention or production-scale claims are made.

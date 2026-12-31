@@ -1,40 +1,34 @@
 # Zeek and Firewall Log Timeline Correlation
 
-**Context:** IA473 · Fall 2026 · Authorized academic/training environment  
-**Scope:** Completed timeline and location-awareness lab
+**Context:** IA473 · Fall 2026 · Authorized academic/training environment
 
-Combined Zeek connection, DNS and TLS logs with firewall events, normalized timestamps to UTC and investigated differences between logged and captured activity.
+I compared Zeek connection, DNS and TLS logs with firewall records to normalize timestamps, identify DNS-to-TLS relationships and distinguish observed capture activity from earlier firewall-only events.
 
-## Tools and skills
+## Recorded findings
 
-Zeek, Wireshark, conn.log, dns.log, ssl.log, Firewall records, Time normalization, IP attribution
+- The displayed Zeek conn.log contained **15 connections: 11 UDP and 4 TCP**.
+- Three established TLS 1.3 sessions had matching DNS answers and recorded server names.
+- The final report presents **10 grouped timeline rows**, with related DNS lookups and retries grouped for clarity.
+- One earlier allowed firewall session had no matching connection in the supplied Zeek output. It is not evidence that the capture covered all activity.
 
-## Correlation method
+[Grouped UTC timeline](evidence/grouped-utc-timeline.csv) · [Time normalization example and utility](analysis/README.md)
 
-1. Generated and examined Zeek connection, DNS and TLS records.
-2. Converted local EDT timestamps to UTC, including the date rollover.
-3. Matched DNS answers to TLS destinations and compared firewall versus Zeek timestamps.
-4. Built a combined chronological event register and separated start time from end/log time.
+## Time normalization
 
-## Measured findings
+For October 29, 2026, local Eastern time in the source report was EDT (UTC-4). A recorded session start of 22:41:09 on October 29 normalized to 02:41:09 UTC on October 30. The associated firewall log time was 02:59:41 UTC. Using the log/close time instead of the start time would move the event 18 minutes and 32 seconds later.
 
-Zeek listed 15 TCP/UDP connections, including three established TLS 1.3 sessions. The firewall recorded 13 workstation entries, including an event before the packet capture began and denied DNS-related attempts. The combined register contained 20 events.
+The first firewall-only session started at 02:12:30 UTC but was logged at 02:38:49 UTC. This illustrates why both times and capture boundaries matter.
 
-Provider identities were supported by DNS and lookup results. Anycast made physical server location uncertain. A denied connection followed by an allowed connection was observed, but the same initiating process could not be established.
+## Interpretation
 
-## Evidence to accompany this write-up
+Two Zeek S0 records captured attempts without a reply, while several firewall denials represented separate records of the behavior. Three TLS sessions were established; DNS answers corroborated their destination associations. A denied attempt followed by another connection did not prove they came from the same initiating process.
 
-- Redacted conn.log, dns.log and ssl.log excerpts.
-- A UTC-conversion example including midnight rollover.
-- Combined event timeline with addresses anonymized.
+Registry and reverse-DNS context supported service associations. Geolocation was approximate, and anycast means a database location does not identify the actual physical server.
 
-Evidence listed here is a suggested publication exhibit, not an assertion that the image is currently attached. Original course evidence and unredacted reports are withheld.
+## Evidence limits
 
-## Limitations
-
-IP geolocation is approximate and can be misleading for anycast. The capture did not include all firewall events or establish the original start of activity; endpoint logs would be needed for process attribution.
+Source: saved *IA473 Location Awareness & Timeline Report*, Parts 1–4 and evidence limitations. The CSV follows its **ten grouped final report rows** rather than the earlier portfolio's 20-event estimate. This is not a count of raw firewall entries or a merged raw log export. Original timestamps are retained with source roles and destinations anonymized; no exact addresses or underlying logs are published. No new correlation run was performed.
 
 ## What I learned
 
-Time normalization and source coverage matter more than matching records solely by superficial timestamp similarity.
-
+Normalize to a consistent timeline, distinguish session start from log/close time, account for capture coverage, and obtain endpoint telemetry before assigning process or human attribution.

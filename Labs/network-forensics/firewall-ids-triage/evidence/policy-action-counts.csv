@@ -1,0 +1,4 @@
+policy,action,event_count
+LAN-OUT,allow,558
+LAN-OUT,drop,241
+WAN-IN,drop,14

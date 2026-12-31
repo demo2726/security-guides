@@ -1,0 +1,11 @@
+group,start_utc,end_utc_if_grouped,source,observation,limitation
+1,2026-10-30T02:12:30Z,,Firewall,Earlier allowed HTTPS session; logged 02:38:49Z,No matching Zeek connection
+2,2026-10-30T02:41:07Z,,Zeek DNS,DNS query and answers for service A,Does not alone establish connection
+3,2026-10-30T02:41:09Z,,Zeek connection/TLS + firewall,Established TLS 1.3 session to service A,Firewall log/close time distinct
+4,2026-10-30T02:44:01Z,,Zeek DNS,DNS query and answers for service B,Does not alone establish connection
+5,2026-10-30T02:44:02Z,2026-10-30T02:44:05Z,Zeek + firewall,Attempt without reply and three denied attempts,No completed connection in S0 record
+6,2026-10-30T02:44:20Z,,Zeek connection/TLS + firewall,Established TLS 1.3 session to service B,Process attribution unverified
+7,2026-10-30T02:51:58Z,2026-10-30T02:52:05Z,Zeek DNS,Grouped A queries for DNS infrastructure,Grouped row not count of DNS records
+8,2026-10-30T02:52:10Z,2026-10-30T02:52:31Z,Zeek DNS/connection + firewall,Grouped DNS queries; replies for some destinations and repeated denials,Partial coverage; not every attempted exchange succeeded
+9,2026-10-30T03:09:30Z,,Zeek DNS,DNS query and answers for service C,Does not alone establish connection
+10,2026-10-30T03:09:33Z,,Zeek connection/TLS + firewall,Established TLS 1.3 session to service C; firewall log 03:21:18Z,Location/process identity unverified

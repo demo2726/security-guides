@@ -1,0 +1,10 @@
+metric,value,unit,qualification
+ethernet_frames,622,frames,Report protocol hierarchy
+arp_requests,622,frames,All captured frames
+arp_replies,0,frames,None in supplied capture
+broadcast_destination_frames,622,frames,Report Ethernet statistics
+distinct_source_mac,1,addresses,Not physical device attribution
+distinct_arp_sender_fields,9,entries,Not physical device count
+distinct_exported_target_entries,303,entries,Numeric-only target IPv4 count unverified
+duration,28.969,seconds,Report capture properties
+average_rate,21.47,frames/sec,Calculated from reported totals

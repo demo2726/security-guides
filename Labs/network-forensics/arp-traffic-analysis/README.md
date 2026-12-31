@@ -1,46 +1,36 @@
 # ARP Packet Capture and Behavioral Analysis
 
 **Context:** IA473 · Fall 2026 · Authorized academic/training environment  
-**Scope:** Completed basic packet-capture report
+**Scope:** Completed short capture report; no new PCAP examination for this portfolio.
 
-Analyzed a short ARP capture with Wireshark to characterize protocols, addressing, broadcast behavior and traffic rate.
+I examined a short Ethernet capture to characterize ARP requests, sender fields, broadcast traffic and rate. I used Wireshark protocol hierarchy and Ethernet endpoint statistics, exported packet fields and counted unique values in Google Sheets.
 
-## Tools and skills
-
-Wireshark, ARP, Ethernet, Protocol hierarchy, Endpoint analysis, PCAP, Statistics
-
-## Measured results
-
-| Metric | Observed result |
+| Metric | Reported result |
 | --- | ---: |
-| Captured Ethernet frames | 622 |
-| ARP requests | 622 |
-| Observed ARP replies | 0 |
+| Ethernet frames / ARP requests | 622 / 622 |
+| ARP replies observed | 0 |
 | Distinct Ethernet source MACs | 1 |
 | Distinct ARP sender IPv4 fields | 9 |
-| Duration | 28.969 seconds |
-| Average packet rate | approximately 21.5/s |
+| Distinct exported target entries | 303 |
+| Capture duration | 28.969 seconds |
+| Mean rate | about 21.5 packets/s |
 
-All captured frames used the broadcast Ethernet destination.
+![ARP request versus reply counts, derived from the report](evidence/arp-frame-counts.png)
+
+[Aggregate evidence](evidence/observed-metrics.csv)
 
 ## Interpretation
 
-The sustained request rate and changing ARP sender/target fields were consistent with automated or specially generated traffic. The capture alone did not establish malicious intent, whether targets were active, or that distinct ARP sender fields represented distinct physical devices.
+All 622 frames used the Ethernet broadcast destination. The one source MAC combined with changing ARP sender fields, numerous exported target entries and a sustained request rate is consistent with generated or automated traffic. Broadcast delivery alone is normal for ARP requests.
 
-## Evidence to accompany this write-up
+One Ethernet source does not prove that there were nine physical sender devices. The original report notes that the 303 exported target entries may include resolved names; the numeric-only target IP count was not validated. The capture did not establish the intent of the traffic, an active attacker or the presence of responding targets.
 
-- Wireshark Capture File Properties.
-- Protocol Hierarchy showing ARP.
-- An anonymized ARP request with Ethernet and ARP fields expanded.
-- I/O graph or rate view.
+## Integrity and evidence
 
-Evidence listed here is a suggested publication exhibit, not an assertion that the image is currently attached. Original course evidence and unredacted reports are withheld.
+The original report explicitly left SHA-1 and SHA-256 verification incomplete; the time display zone was also not independently verified. The published CSV summarizes recorded aggregates rather than claiming those integrity checks have since been completed. The average rate is 622 / 28.969, rounded.
 
-## Limitations
-
-The original report did not independently verify SHA-1/SHA-256 or the packet display time zone. These values should not be claimed as verified.
+Source: original student report, *IA473 – Assignment Three: Basic Packet Capture Analysis* (capture summary, findings 1–5 and conclusion). Original PCAP, addresses, and raw screenshots are withheld.
 
 ## What I learned
 
-Do not equate an address field with a device identity; distinguish anomalous behavior from proven malicious intent.
-
+Do not infer device identity from address fields or malicious intent from unusual traffic alone. A short capture supports scoped observations, not comprehensive network attribution.

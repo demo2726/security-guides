@@ -1,36 +1,28 @@
 # Packet Capture and Network Forensics Foundations
 
-**Context:** IA473 · Fall 2026 · Authorized academic/training environment  
-**Scope:** Completed introductory capture and analysis exercises; detailed results not available for every exercise
+**Context:** IA473 · Fall 2026 · Authorized academic/training environment
 
-Practiced collecting and examining traffic in a controlled virtual environment, with introductory packet capture, protocol analysis, extraction, traffic-flow and incident exercises.
+Practiced packet capture, traffic inspection and protocol analysis in a controlled virtual environment. Earlier course records describe tcpdump, Wireshark, TCPFlow, traffic extraction, denial-of-service and wireless incident analysis exercises. Individual output for every exercise is not available.
 
-## Tools and skills
+## Investigation workflow
 
-tcpdump, Wireshark, TCPFlow, Packet capture, OSI/TCP-IP, Protocol analysis
+1. Define the permitted interface, scope, time interval and collection objective.
+2. Preserve the original PCAP; record file metadata and calculate a SHA-256 digest.
+3. Examine protocol distribution, endpoint and conversation statistics.
+4. Narrow analysis to relevant traffic using display filters rather than altering the evidence.
+5. Reconstruct selected flows offline where authorized, and treat unknown payloads as untrusted.
+6. Record frame references, time basis, findings and limitations.
 
-## Exercises completed or worked on
+## Practical validation
 
-- VM setup, tcpdump capture and Wireshark inspection.
-- Basic packet analysis and reporting.
-- Traffic extraction and TCP flow reconstruction exercises.
-- Denial-of-service and wireless incident analysis coursework.
+See [collection and analysis checklist](documentation/capture-checklist.md) for an evidence-preserving workflow to use on an independently authorized capture. It is newly written, not an original command transcript.
 
-The more detailed documented findings are available in my [ARP capture analysis](../arp-traffic-analysis/), [Emotet case study](../emotet-network-analysis/) and [network incident capstone](../network-incident-capstone/).
+## Related work
 
-## Evidence to accompany this write-up
-
-- Sanitized tcpdump capture output.
-- Wireshark protocol hierarchy or packet details from authorized practice capture.
-- TCPFlow extraction output with payload content removed.
-
-Evidence listed here is a suggested publication exhibit, not an assertion that the image is currently attached. Original course evidence and unredacted reports are withheld.
+- [ARP analysis](../arp-traffic-analysis/) demonstrates protocol counts and endpoint-field interpretation.
+- [Emotet case study](../emotet-network-analysis/) demonstrates malware-related network behavior without executing malware.
+- [Network incident capstone](../network-incident-capstone/) demonstrates multi-source evidence correlation and reporting.
 
 ## Limitations
 
-The introductory exercise list is based on semester activity records; individual tool output and final results for every exercise were not recovered. I do not claim findings absent from those records.
-
-## What I learned
-
-Packet evidence is most useful when collection scope, filters, timestamps, packet counts and limitations are documented.
-
+No new capture was performed for this portfolio. The full introductory assignments were not recovered. Do not treat the workflow or checklist as proof that every exercise was completed or passed.
