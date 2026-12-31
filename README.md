@@ -1,5 +1,8 @@
 # Cybersecurity Portfolio & Security Guides
 
+[Start here — featured projects](START-HERE.md)
+
+
 Welcome! I'm **Dickson Mogaka**, a cybersecurity student at Eastern Michigan University, CompTIA Security+ certified professional, and VICEROY Scholar.
 
 This repository documents my hands-on experience in security operations, digital forensics, network security, malware analysis, enterprise infrastructure, and security administration through authorized academic and laboratory environments.
@@ -104,7 +107,7 @@ This project contains non-executable analysis evidence and documentation. Malwar
 | [Cisco Networking & Switch Security](Labs/network-security/cisco-packet-tracer-networking/README.md) | Network configuration and security controls |
 | [Enterprise Multisite Network](Labs/enterprise-multisite-network/README.md) | Enterprise routing and network design |
 | [HQ & Remote Work Network](Labs/hq-remote-work-network/README.md) | Remote connectivity and network infrastructure |
-| [DHCP Snooping](Labs/%20dhcp-snooping/README.md) | Switch-based DHCP security |
+| [DHCP Snooping](Labs/dhcp-snooping/README.md) | Switch-based DHCP security |
 | [Packet Tracer Access Control](Labs/packet-tracer-access-control/README.md) | Network access control |
 | [Wide Area Networking](Labs/wide-area-networking/README.md) | WAN technologies and routing |
 
