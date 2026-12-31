@@ -1,0 +1,9 @@
+date,time_recorded,time_basis,role,observation_or_action,validation,source
+2026-12-16,19:11:18.306,Wazuh display timezone unverified,Linux host B,SSH authorized-key file added,Level 10 FIM record,S1
+2026-12-16,19:11:18.312,Wazuh display timezone unverified,Linux host B,Same key file modified,Level 10 FIM record,S1
+2026-12-16,23:57,Server display time,Linux host A,Known-good homepage restored,File digest matched backup and local HTTP returned expected content,S2
+2026-12-17,00:11:18,Server UTC,Linux host B,Password-authentication session and key file timestamps recorded,Session opened and closed; key-based authentication not established,S3
+2026-12-17,00:24,Server UTC,Linux host B,Preserved original key file then emptied active file,Original 89 bytes; live file 0 bytes; copied evidence SHA-256 recorded,S3
+2026-12-17,00:26,Server UTC,Linux host B,Scoped SSH denial configured and service reloaded,Effective configuration showed account deny entry,S3
+2026-12-17,00:27 approximate,Server UTC,Linux host B,Rotated service-account password,Password update reported successful; final lock not established,S3
+2026-12-17,Not asserted,Windows command output,Windows system,Reviewed protection and exclusions,Protection enabled; queried exclusions empty; tamper protection disabled,S4

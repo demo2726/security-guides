@@ -1,0 +1,17 @@
+digraph response {
+ graph [rankdir=TB,bgcolor="white",pad=.26,nodesep=.35,ranksep=.45,fontname="DejaVu Sans",label="Response workflow | authorized SOC exercise",labelloc=t,fontsize=19,fontcolor="#15324A"];
+ node [shape=box,style="rounded,filled",fillcolor="#F1F6F8",color="#9BB8C5",fontname="DejaVu Sans",fontsize=11,fontcolor="#15324A",margin=".16,.12"];
+ edge [color="#52788C",penwidth=1.5,arrowsize=.75,fontname="DejaVu Sans",fontsize=9,fontcolor="#52788C"];
+ triage [label="Triage\nWazuh + host records",fillcolor="#DDF2EE",color="#087A72"];
+ web [label="Linux host A\nChanged web content"];
+ ssh [label="Linux host B\nSSH key-file alert"];
+ windows [label="Windows system\nDefender configuration"];
+ recover [label="Preserve altered file\nRestore trusted backup"];
+ restrict [label="Preserve key evidence\nEmpty active file; scoped deny"];
+ inspect [label="Review status, exclusions\nand event changes"];
+ verify [label="Verify sampled results\nHash match; local HTTP; effective deny",fillcolor="#DDF2EE",color="#087A72"];
+ follow [label="Open follow-up\nPrivileges, permissions, service and login tests",style="rounded,dashed,filled",fillcolor="#FFF4DE",color="#C58C37"];
+ triage -> {web ssh windows}; web -> recover; ssh -> restrict; windows -> inspect; {recover restrict inspect} -> verify; verify -> follow [style=dashed];
+ {rank=same; web ssh windows}
+ {rank=same; recover restrict inspect}
+}
