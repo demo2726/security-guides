@@ -1,0 +1,9 @@
+reported_utc,application_category,artifact,observation,limit
+2019-01-29T23:28:14Z,Encryption software,UserAssist,Installer shell-associated activity,Does not establish encryption
+2019-01-29T23:28:33Z,Encryption software,BAM,SID-associated installer activity,Does not identify human operator
+2019-01-29T23:33:06Z,Encryption software,BAM,Format component activity,No container or affected file identified
+2019-01-29T23:41:03Z,Cleanup software,UserAssist,Installer shell-associated activity,Not proof of cleaning
+2019-01-29T23:41:21Z,Cleanup software,Uninstall key,Installation/configuration timestamp,LastWrite is not execution time
+2019-01-29T23:42:14Z,Cleanup software,BAM,SID-associated installer activity,No specific deletion demonstrated
+2019-02-01T00:16:46Z,Image utility,UserAssist,Installer shell-associated activity,No concealment demonstrated
+2019-02-01T00:19:15Z,Image utility,BAM,Application activity,No concealment demonstrated

@@ -1,0 +1,4 @@
+plugin,parsed_rows,unique_pids,qualification
+pslist,135,135,Saved list output
+psscan,150,137,13 rows beyond unique PID count
+pstree,27,27,Incomplete relative to list; repeated tree output reported identical

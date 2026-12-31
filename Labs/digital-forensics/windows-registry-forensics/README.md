@@ -1,45 +1,39 @@
 # Windows Registry and User Activity Investigation
 
-**Context:** IA428 Project 2 · Fall 2026 · Authorized academic/training environment  
-**Scope:** Completed Registry correlation with documented evidence gaps
+**Context:** IA428 Project 2 · Fall 2026 · Authorized academic case
 
-Examined exported Registry hives to establish system identity, associate user accounts with activity and test earlier disk-based findings about application use.
+I used Registry artifacts to establish operating system and account context, investigate application activity and corroborate earlier disk-based observations.
 
-## Tools and skills
+[IA428 portfolio index](../IA428-portfolio-index.md) · [Comparison counts](evidence/integrity-comparison.csv) · [Sanitized application chronology](evidence/application-activity.csv) · [Artifact interpretation matrix](documentation/artifact-matrix.md)
 
-RegRipper, Registry artifacts, SAM, SYSTEM, SOFTWARE, NTUSER.DAT, UsrClass.dat, BAM, UserAssist, MD5
+## Verified saved-record comparisons
 
-## Baseline and correlation
+| Record comparison | Matching / total |
+| --- | ---: |
+| Project 2 image segment MD5 values | 21 / 21 |
+| Project 2 exported Registry hive MD5 values | 6 / 6 |
 
-Identified Windows 10 Pro 1809, built a local-account/profile baseline, reviewed installation and time-zone data, and linked account activity through SID and ProfileList records.
+Rechecked the comparison CSVs from the later Project 4 evidence archive. The Project 2 report contains older narrative gaps about missing beginning/end records; the saved comparison tables were available for the later recheck. This establishes equality of stored digest values, not new hash calculation on original files.
 
-| Artifact | Use in this examination |
+## Operating system and account context
+
+The Registry report identified Windows 10 Pro, release 1809, build 17763.1. SAM and ProfileList records associated a local account with its profile and SID. UserAssist, BAM and other artifacts were used to correlate application activity with that account.
+
+## Artifact interpretation
+
+| Artifact | Analytical contribution |
 | --- | --- |
-| SAM and ProfileList | Correlate account records, profile paths and SIDs |
+| SAM / ProfileList | Account and profile association |
 | UserAssist | Shell-associated application activity |
 | BAM | SID-associated executable activity and timestamps |
 | Uninstall keys | Installation/configuration evidence |
-| Run keys | Startup configuration, not proof of execution |
+| Run keys | Startup configuration, not proof of successful launch |
+| RecentDocs / shortcuts | File-reference activity; not proof of content or intent |
 
-I compiled a chronological evidence workbook and retained links back to source output.
+The recorded application chronology supports evidence of installation and activity for encryption and cleanup software, along with separate image-tool activity. TrueCrypt and CCleaner activity was corroborated by multiple Registry artifacts. The source does not prove that a particular file was encrypted, cleaned, or concealed. Some artifact records have different semantics, including key LastWrite versus value-data timestamps.
 
-## Selected findings
-
-Multiple Registry sources supported installation and use of TrueCrypt and CCleaner. Evidence also raised a separate image-concealment hypothesis. Registry timestamps were interpreted according to their artifact type, rather than assuming every key LastWrite represents execution.
-
-## Evidence to accompany this write-up
-
-- Sanitized RegRipper system baseline.
-- A redacted UserAssist/BAM correlation example.
-- Evidence workbook with identifying data removed.
-
-Evidence listed here is a suggested publication exhibit, not an assertion that the image is currently attached. Original course evidence and unredacted reports are withheld.
-
-## Limitations
-
-Installed software and execution artifacts do not prove a particular file was encrypted or cleaned. The Project 2 report explicitly identified gaps in original disk-image hash records and complete Autopsy export details.
+Source: final Project 2 Registry appendix and later comparison CSVs. Paths, account names, SIDs, digests, case-specific files and sensitive content are excluded. No original hive was rehashed or re-parsed for this portfolio.
 
 ## What I learned
 
-Corroborate program execution with multiple independent artifacts and distinguish installation state from execution evidence.
-
+Link accounts to activity with independent artifacts, and distinguish configuration, launch evidence, and the actual effect of a program.

@@ -1,0 +1,4 @@
+metric,value,unit,qualification
+forensic_image_segments,21,segments,Complete-image concatenation in original report
+successful_interactive_logon_records_reviewed,5,records,Event ID 4624 / type 2; same principal account
+recorded_complete_image_md5_values_match,yes,record comparison,First documented timing not independently confirmed; image not rehashed

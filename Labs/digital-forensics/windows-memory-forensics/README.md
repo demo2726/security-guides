@@ -1,44 +1,42 @@
 # Windows Memory Forensics with Volatility 3
 
-**Context:** IA428 Project 3 · Fall 2026 · Authorized academic/training environment  
-**Scope:** Completed memory examination and cross-artifact correlation
+**Context:** IA428 Project 3 · Fall 2026 · Authorized academic case
 
-Analyzed a Windows physical memory capture using Volatility 3, compared process enumeration methods and correlated memory artifacts with disk and Registry findings.
+I examined a saved Windows physical-memory capture with Volatility 3 and compared process enumeration techniques. I checked system baseline, account/session context, runtime application state, loaded modules and other memory artifacts, then compared findings with earlier disk and Registry evidence.
 
-## Tools and skills
+[IA428 portfolio index](../IA428-portfolio-index.md) · [Process enumeration counts](evidence/process-enumeration.csv) · [System baseline](evidence/system-baseline.csv) · [Evidence interpretation](documentation/evidence-matrix.md)
 
-Volatility 3, Windows memory, Process enumeration, SIDs, Handles, File objects, Network artifacts, Evidence hashing
+## Rechecked saved process outputs
 
-## Integrity and process comparison
+| Plugin | Parsed rows | Unique PIDs |
+| --- | ---: | ---: |
+| pslist | 135 | 135 |
+| psscan | 150 | 137 |
+| pstree | 27 | 27 |
 
-The starting and ending recorded MD5 digests of the memory image matched the reference. windows.info identified Windows build 17763, consistent with prior disk/Registry analysis.
+![Rechecked row and unique PID counts from saved output](evidence/process-enumeration.png)
 
-| Enumeration | Unique PIDs recorded in final Project 3 report |
-| --- | ---: |
-| pslist | 135 |
-| psscan | 137 |
-| pstree | 27 |
+- 13 duplicate scan rows were present (150 total rows minus 137 unique PIDs).
+- Two unique PIDs appeared only in psscan, with recorded exit times before capture.
+- All 27 tree PIDs occurred in pslist. The remaining 108 listed PIDs did not appear in the saved tree. Repeated tree output reproduced the discrepancy.
 
-The scan returned duplicate records for some PIDs; the tree output omitted 108 PIDs listed by pslist. Repeated tree output reproduced the discrepancy. These differences warranted interpretation rather than treating every discrepancy as a hidden process.
+These differences are important validation findings, but do not establish hidden malware. Scan output may include terminated-process remnants or duplicate recoveries. Tree output was incomplete relative to the list.
 
-## Workflow
+## System baseline
 
-Reviewed process lists, scan results, tree output, command lines, ownership/SIDs, network endpoints, handles, file objects, loaded modules and Registry data. Correlated session activity and application startup with earlier disk and Registry artifacts, and examined evidence related to encryption and cleanup software.
+Stored windows.info output identifies a 64-bit Windows NT 10 system, build 17763, four processors, with system capture time 2019-02-02 02:33:34 UTC. It is consistent with Project 2's Windows 10 Pro 1809 Registry baseline.
 
-## Evidence to accompany this write-up
+The stored Project 3 memory start/end MD5 records match each other. The original Project 3 report states that they also matched the expected reference; this package rechecked record equality, not image bytes.
 
-- Redacted windows.info system baseline.
-- pslist/psscan/pstree comparison with names/SIDs minimized.
-- Anonymized process ownership or application startup correlation.
-- Memory image digest comparison (only if redistribution permitted).
+## Cross-artifact examination
 
-Evidence listed here is a suggested publication exhibit, not an assertion that the image is currently attached. Original course evidence and unredacted reports are withheld.
+- Process tokens and session data supported association with the principal local account, without establishing the identity of the physical user.
+- A TrueCrypt driver was present as a loaded module/driver and service, but no specific mounted container was established.
+- CCleaner was present in monitoring mode with corroborating startup artifacts; monitoring does not prove specific file deletion.
+- Symbol validation failed for a scheduled-task plugin, so task execution remained unresolved.
 
-## Limitations
+## Reproducibility
 
-One memory snapshot does not describe all past or future activity. Scan artifacts may be stale, and tool output can be incomplete. A driver or process name does not prove malicious behavior.
+The [capstone's existing offline verification helper](../windows-forensics-capstone/analysis/recount_exported_evidence.py) recounts the saved process outputs and comparison records from the privately retained submission archive. The private archive is not included. The visual above is derived from record counts, not a Volatility screenshot.
 
-## What I learned
-
-Cross-check enumeration methods, record tool limitations and connect memory observations to independent disk/Registry artifacts.
-
+Source: Project 3 report and saved text outputs in the later Project 4 submission archive (pslist, psscan, pstree, windows.info and P3 memory digest records). No original memory image was reanalyzed; recovered data, PIDs, SIDs, paths, private messages and hashes are withheld.

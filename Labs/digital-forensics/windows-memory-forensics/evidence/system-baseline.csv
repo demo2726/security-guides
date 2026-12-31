@@ -1,0 +1,7 @@
+field,reported_value,source
+Windows NT major/minor,10.0,windows.info
+build,17763,windows.info
+64-bit,yes,windows.info
+processor_count,4,windows.info
+capture_system_time_utc,2019-02-02T02:33:34Z,windows.info
+P3 stored start/end MD5 equality,match,P3 stored digest records; original image not rehashed

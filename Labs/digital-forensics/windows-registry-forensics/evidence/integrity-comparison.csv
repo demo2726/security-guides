@@ -1,0 +1,3 @@
+record_comparison,algorithm,matches,total,scope
+Project 2 disk segments,MD5,21,21,Stored per-segment initial vs ending comparison
+Project 2 exported Registry hives,MD5,6,6,Stored hive start vs end comparison
