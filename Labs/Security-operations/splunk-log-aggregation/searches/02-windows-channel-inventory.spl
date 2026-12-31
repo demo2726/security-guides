@@ -1,0 +1,2 @@
+index=main host=DC01
+| stats count by source

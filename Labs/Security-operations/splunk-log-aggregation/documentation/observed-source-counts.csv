@@ -1,0 +1,11 @@
+source_role,source,sourcetype,count
+pfSense,udp:5514,syslog,79
+DC01,WinEventLog:Application,WinEventLog:Application,10600
+DC01,WinEventLog:DFS Replication,WinEventLog:DFS Replication,99
+DC01,WinEventLog:DNS Server,WinEventLog:DNS Server,860
+DC01,WinEventLog:Directory Service,WinEventLog:Directory Service,673
+DC01,WinEventLog:Security,WinEventLog:Security,190569
+DC01,WinEventLog:Setup,WinEventLog:Setup,47
+DC01,WinEventLog:System,WinEventLog:System,28653
+Ubuntu utility,/var/log/auth.log,linux_secure,449
+Ubuntu utility,/var/log/syslog,syslog,11067

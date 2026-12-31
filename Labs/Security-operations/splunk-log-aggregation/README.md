@@ -1,58 +1,88 @@
-# Splunk — Centralized Windows, Linux and Firewall Logging
+# Splunk - Centralized Windows, Linux and Firewall Logging
 
-**Context:** IA462 · Fall 2026 · Authorized academic/training environment  
-**Scope:** Implemented and verified log collection; not a production SIEM deployment
+**Dickson Mogaka | Eastern Michigan University | IA462 | Fall 2026**  
+**Scope:** Authorized academic lab; verified centralized log collection, not a production SIEM deployment.
 
-Deployed Splunk Enterprise on Ubuntu to aggregate logs from three platforms, troubleshoot missing events, and confirm fresh data could be searched centrally.
+I deployed Splunk Enterprise on Ubuntu in MogakaLab to collect Windows domain controller events, Linux authentication and system logs, and pfSense firewall telemetry in one searchable index. The project demonstrates log onboarding, source coverage, troubleshooting, and end-to-end verification.
 
-## Tools and skills
+[Project summary (PDF)](report/log-aggregation-summary.pdf) · [Evidence gallery](screenshots/README.md) · [SPL search library](searches/README.md) · [Troubleshooting case study](documentation/troubleshooting.md) · [MogakaLab full project](../../system-security/mogakalab-enterprise-security/)
 
-Splunk Enterprise 9.3.1, Universal Forwarder, Syslog, Windows Event Logs, Linux authentication logs, pfSense filterlog, NTP
+## Results at a glance
 
-## Data flow
+| Observation | Result | Evidence |
+| --- | ---: | --- |
+| Reporting source systems | 3 | [Dec 6 inventory](screenshots/01-historical-source-inventory.png) |
+| Host/source/sourcetype combinations | 10 | [Dec 6 inventory](screenshots/01-historical-source-inventory.png) |
+| Historical events (Dec 6, all time) | 243,096 | [Dec 6 inventory](screenshots/01-historical-source-inventory.png) |
+| Events (Dec 6, separate 15-minute inventory) | 232 across all three systems | [Recent activity](screenshots/02-recent-three-source-activity.png) |
+| Historical events (Dec 22, all time) | 639,348 | [Later walkthrough](screenshots/06-later-inventory.png) |
+| Controlled validation (Dec 22, 15 minutes) | 2 matching benign events: Windows and Linux | [Marker search](screenshots/07-later-end-to-end-markers.png) |
 
-```mermaid
-flowchart LR
- W[Windows DC / event logs] -->|Universal Forwarder| S[Splunk Enterprise]
- L[Ubuntu utility / auth and syslog] -->|Universal Forwarder| S
- F[pfSense / firewall syslog] --> S
- S --> Q[Search and event validation]
-```
+These are observations at distinct times and with distinct search scopes. They are event volumes, not incident counts or attack detections.
 
-| Metric | Documented result |
-| --- | ---: |
-| Reporting source systems | 3 |
-| Host/source/sourcetype combinations | 10 |
-| Historical events in inventory | 243,096 |
+## Collection architecture
 
-Windows data included Security, System, Application, Setup, Directory Service, DNS Server and DFS Replication. Linux provided authentication and system logs; the firewall provided filterlog messages.
+![Splunk log aggregation architecture](architecture/log-aggregation-flow.png)
 
-## Validation and troubleshooting
+The Splunk Enterprise 9.3.1 instance on Ubuntu hosted the receiver, indexer and search interface. The Windows and Linux Universal Forwarders sent events on TCP 9997; pfSense sent remote syslog to UDP 5514. All project searches used the main index.
 
-Configured forwarding and a syslog receiver, verified service startup, and checked sources individually. When recent Windows searches did not show expected records, I investigated timestamps and corrected the domain controller time policy. Fresh test activity then appeared in searches from all three systems.
+| Platform | Data collected | Collection method |
+| --- | --- | --- |
+| Windows Server / DC01 | Security, System, Application, Setup, Directory Service, DNS Server, DFS Replication | Universal Forwarder |
+| Ubuntu utility server | /var/log/auth.log and /var/log/syslog | Universal Forwarder |
+| pfSense firewall | System and firewall events, including blocked filterlog traffic | Remote UDP syslog |
 
-Example inventory query (illustrative, sanitized):
+## Search and monitoring evidence
+
+### 1. Source coverage
+
+The all-time inventory query confirms which host, source and sourcetype combinations reached the index.
+
 ```spl
-index=*
+index=main
 | stats count by host source sourcetype
-| sort - count
+| sort host source
 ```
-A separate recent-time search should be used to distinguish historical ingestion from currently working delivery.
 
-## Evidence to accompany this write-up
+![December 6 source inventory](screenshots/01-historical-source-inventory.png)
 
-- Multi-source Splunk event inventory (redact host identifiers).
-- Recent search with fresh test events from all three sources.
-- Windows Security log and pfSense filterlog samples with data minimized.
-- Time-source correction and offset verification.
+### 2. Fresh delivery across platforms
 
-Evidence listed here is a suggested publication exhibit, not an assertion that the image is currently attached. Original course evidence and unredacted reports are withheld.
+Repeating the inventory with the **Last 15 minutes** picker returned 232 events from Windows, Linux and pfSense. This addresses a different question from historical coverage: whether recent data is searchable.
 
-## Limitations
+![Recent events from three systems](screenshots/02-recent-three-source-activity.png)
 
-The report documents Splunk Enterprise, not the separately licensed Enterprise Security app. Automated detections, SOAR, encrypted transports, retention sizing and production scalability were not verified.
+### 3. Controlled endpoint tests
 
-## What I learned
+- [Windows Application marker](screenshots/03-windows-test-event.png): a deliberately generated event was found after correcting the DC01 clock.
+- [Linux syslog marker](screenshots/04-linux-test-event.png): an intentionally generated logger message was retrieved.
+- [pfSense filterlog evidence](screenshots/05-pfsense-firewall-events.png): actual firewall records attributed to the UDP input, including blocked traffic. Raw address lines have been masked.
+- [December 22 repeat verification](screenshots/07-later-end-to-end-markers.png): a recent search found one Windows and one Linux marker.
 
-A search returning historical data does not prove current forwarding is healthy. Validate end-to-end delivery with known test events and synchronized clocks.
+These tests establish collection and retrieval, not automated detection of an attack.
 
+## Troubleshooting case study
+
+The most important issue was that Windows events appeared in all-time searches but not in recent searches. TCP reachability and historical data showed that the forwarding path worked. I investigated timestamps and time policy, corrected the PDC emulator's upstream time configuration, and generated a fresh Application event that appeared within the recent search window.
+
+I also isolated a missing Linux auth.log input despite successful syslog forwarding, verified the file was readable by the forwarder service account, and added the missing monitor. DNS resolution and platform-specific installation issues were diagnosed separately.
+
+See [validation and troubleshooting](documentation/troubleshooting.md) for the full diagnostic sequence and [observed source counts](documentation/observed-source-counts.csv) for the original inventory transcribed with role-based host labels.
+
+## SPL library
+
+The [search library](searches/README.md) separates queries documented during the lab from new suggested detection and monitoring exercises. The latter have not been executed or validated in this environment.
+
+## Demonstration
+
+[Watch the MogakaLab technical walkthrough](https://www.youtube.com/watch?v=H1ZdWlnmduo). The walkthrough includes the Splunk inventory, firewall syslog and end-to-end validation.
+
+## Limitations and future improvements
+
+- Splunk Enterprise was used; the separate Splunk Enterprise Security application was not installed.
+- pfSense's remote UDP syslog was unencrypted. Encrypted forwarder transport and HTTPS for Splunk Web were not established in the lab.
+- Firewall records used the generic syslog sourcetype; dedicated pfSense parsing and normalization were not verified.
+- Alerting, automated detections, SOAR, retention, backup recovery, high availability and production scalability were not verified.
+- Next steps: encrypted log transport, explicit access roles, source health monitoring, tested detection rules and a triage workflow.
+
+**Evidence note:** Selected report screenshots are cropped to the relevant Splunk view; address lines in firewall evidence are masked. Two later images come from the walkthrough. Lab-only names and internal addresses remain where needed to interpret results. The original academic report and raw logs are withheld pending publication review.
