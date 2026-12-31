@@ -1,0 +1,5 @@
+member_role,uncompressed_bytes,verification
+Business-named CSV,424,Archive member hash matched extracted copy
+Business-named PDF,868,Archive member hash matched extracted copy
+Exercise readme,83,Archive test passed
+Padding,2300000,Archive test passed

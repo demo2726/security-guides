@@ -1,0 +1,16 @@
+time_utc,source_role,destination_role,observation,evidence_reference,confidence,limitation
+2023-03-09 18:00:00,Network,Capture,Capture begins,Capture properties,Observed,Local screenshot time normalized to UTC
+2023-03-09 18:14:00.044,Workstation A,External,HTTP GET request,Frame 672,Observed,Execution unknown
+2023-03-09 18:14:00.098,External,Workstation A,HTTP 200 and 9216-byte response,Frame 680,Observed,Malware identity not determined
+2023-03-09 18:15,Workstation A,External,Repeated alternate-port external communication,Firewall records,Observed,Possible C2 only
+2023-03-09 18:48,Workstation A,Internal network,ARP and SYN scanning,Frames 2632-3119,Observed,Intent inferred
+2023-03-09 19:01,Workstation A,Workstation B,Administrative SMB activity and service-control interaction,Frames 4912-4942,Observed,Remote execution unverified
+2023-03-09 19:02,Workstation B,External,Contacted common external destination,Firewall records,Observed,Causal relationship not proven
+2023-03-09 19:13:59.600,Workstation C,DNS resolver,Unusual name resolution,Frames 5791-5792,Observed,Algorithmic domain generation not established
+2023-03-09 19:14:00,Workstation C,External,Blocked TCP 80 connection attempt,Frames 5793-5795; firewall line 249,Observed,No successful connection observed
+2023-03-09 19:16:00,Workstation C,External,Outbound SMB scanning begins,Frame 5891; firewall line 258,Observed,Scanning not proof of successful propagation
+2023-03-09 19:25:00,Workstation B,File server,RDP negotiation; CredSSP selection,Frames 6614-6616,Observed,Successful authentication not established
+2023-03-09 19:35:00,File server,Workstation B,Business file reads,Frames 7625; 7637; 7649,Observed,Unauthorized collection not confirmed
+2023-03-09 19:39:54,Workstation C,External,Last blocked external SMB attempt,Firewall line 584,Observed,240 drops and 0 allows within the observed attempt set
+2023-03-09 20:05:09,Workstation B,External,Outbound multipart HTTP body containing archive,Frames 11353; 11355,Observed,Authorization and retention unknown
+2023-03-09 20:44:41.020,Network,Capture,Capture ends,Capture properties,Observed,Capture-limited conclusion

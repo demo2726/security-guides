@@ -1,0 +1,22 @@
+digraph G {
+  graph [bgcolor="#F5F8FB", pad=.3, ranksep=.65, nodesep=.35, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="Simulated incident | observed communication", dpi=160];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin=".17,.12", color="#B7C9D7", fillcolor="#FFFFFF", fontcolor="#16354B"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#5D7B94", penwidth=1.5];
+  internet [label="External destinations\nHTTP and other traffic",fillcolor="#E7EEF7"];
+  fw [label="Perimeter firewall\n240 external SMB drops", fillcolor="#D9F3EA"];
+  subgraph cluster_internal {
+    label="Internal network (role-based labels)"; labelloc=b; fontsize=11; color="#CAD6E1"; style="rounded"; fontname="DejaVu Sans";
+    a [label="Workstation A\nSuspicious download / discovery",fillcolor="#FFF1DA"];
+    b [label="Workstation B\nFile reads / outbound archive",fillcolor="#FFF1DA"];
+    c [label="Workstation C\nDNS anomaly / SMB scanning",fillcolor="#FFF1DA"];
+    fs [label="File server\nSMB reads and RDP negotiation"];
+    dc [label="Domain controller\nDNS / identity context"];
+    {rank=same; a;b;c} {rank=same;fs;dc}
+    a -> b [label=" SMB / service control"]; b -> c [style=invis];
+    b -> fs [dir=both,label=" RDP / SMB"];
+  }
+  internet -> fw [dir=both,label=" captured external traffic"];
+  fw -> a [label=" HTTP download"];
+  fw -> b [dir=back,label=" HTTP POST"];
+  fw -> c [dir=back,label=" SMB attempts\n blocked",color="#087A72"];
+}
