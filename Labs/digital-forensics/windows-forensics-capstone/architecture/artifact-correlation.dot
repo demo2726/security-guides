@@ -1,0 +1,17 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="#F5F8FB",pad=.25,nodesep=.3,ranksep=.48,fontname="DejaVu Sans",fontsize=20,labelloc=t,label="Windows forensics | cross-artifact correlation",dpi=160];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,margin=".18,.14",color="#B7C9D7",fillcolor="#FFFFFF",fontcolor="#15324A"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#668096",penwidth=1.4];
+ preserve [label="Evidence integrity\nStored hash comparisons",fillcolor="#DDF3EA"];
+ disk [label="Disk / event logs\nAutopsy, logon records"];
+ reg [label="Registry\nSAM, ProfileList, BAM, UserAssist"];
+ mem [label="Volatile memory\nVolatility 3"];
+ files [label="NTFS / application data\nUSN, SQLite, LevelDB"];
+ normalized [label="Normalize timestamps and compare artifacts\nTrace source, observation and limitation",fillcolor="#DCEAF7"];
+ validate [label="Cross-source findings\nAccount context • application state • file events",fillcolor="#173A55",fontcolor="#FFFFFF"];
+ scope [label="Evidence-based conclusion\nObserved / inferred / unresolved",fillcolor="#DDF3EA"];
+ {rank=same;disk;reg;mem;files}
+ preserve -> disk; preserve -> reg; preserve -> mem; preserve -> files;
+ disk -> normalized; reg -> normalized; mem -> normalized; files -> normalized;
+ normalized -> validate -> scope;
+}

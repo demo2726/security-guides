@@ -1,0 +1,34 @@
+{
+  "process_enumeration": {
+    "pslist": {
+      "rows": 135,
+      "unique_pids": 135
+    },
+    "psscan": {
+      "rows": 150,
+      "unique_pids": 137
+    },
+    "pstree": {
+      "rows": 27,
+      "unique_pids": 27
+    }
+  },
+  "scan_only_unique_pids": 2,
+  "scan_only_pids_with_recorded_exit_time": 2,
+  "project2_hive_md5_record_comparison": {
+    "total": 6,
+    "matches": 6
+  },
+  "project2_disk_md5_record_comparison": {
+    "total": 21,
+    "matches": 21
+  },
+  "project4_disk_end_vs_project2_end_record_comparison": {
+    "total": 21,
+    "matches": 21
+  },
+  "project4_memory_start_equals_end": true,
+  "project4_memory_both_match_supplied_reference": true,
+  "project4_start_disk_record_present": false,
+  "scope": "Stored output/record validation only; no original image bytes rehashed."
+}

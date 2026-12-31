@@ -1,0 +1,17 @@
+time_utc,artifact_source,observation,interpretation_limit
+2019-01-28 19:15:39,SOFTWARE installation metadata,Windows installed,Installation metadata does not identify operator
+2019-01-28 19:35:06,SAM,Principal local account created,Configured account only
+2019-01-29 23:28:14,UserAssist,Encryption software installer activity,Execution trace does not prove file encryption
+2019-01-29 23:31:23,UserAssist,Encryption application activity,Specific operation not established
+2019-02-01 00:16:46,Prefetch,Image utility installer execution,No specific embedding or extraction established
+2019-02-01 00:16:56,Prefetch,Image utility application execution,No specific embedding or extraction established
+2019-02-01 00:19:15,BAM,Image utility activity recorded under account,Physical operator unknown
+2019-02-01 approx 02:50:28,NTFS USN and memory metadata,Targeted image overwrite rename and removal sequence,Original content and executing process not established
+2019-02-02 00:38:03.999,System event 12,Startup event,Capture context
+2019-02-02 00:39:04.571,Security event log,Paired interactive logon records,Not two separate human sessions
+2019-02-02 00:39:06,Memory process listing,Explorer created in session 1,Corroborates active account session
+2019-02-02 00:39:34,Memory process listing,Communication application process created,Does not prove continuous physical use
+2019-02-02 02:30:54.165,Structured application memory state,Message record corroborates earlier disk draft,Server receipt and authorship unresolved
+2019-02-02 02:33:34,Volatility windows.info,Memory snapshot system time,Temporal boundary for volatile evidence
+2019-02-02 02:36:36.269,System event 1074,Restart request after capture,Initiator attribution unresolved
+2019-02-02 02:37:09.834,System event 12,Startup after capture,Not activity observed inside earlier memory snapshot
